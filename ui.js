@@ -425,7 +425,8 @@ $('resumeBtn').onclick = () => { $('pauseHint').textContent = 'Press P or click 
 $('quitBtn').onclick = () => { save(); location.reload(); };
 cv.addEventListener('click', () => { if (state === 'play' && !locked && !paused && !panelOpen) lockPointer(); });
 document.addEventListener('mousemove', e => { if (!locked || panelOpen) return; if (Math.abs(e.movementX) > 300 || Math.abs(e.movementY) > 300) return; P.yaw -= e.movementX * .0022 * SENS; P.pitch = clamp(P.pitch - e.movementY * .0022 * SENS, -1.55, 1.55); });
-document.addEventListener('mousedown', e => { if (!locked || state !== 'play' || panelOpen) return; if (e.button === 0) { if (BUILD) placeBuild(); else attack(); } else if (e.button === 2) { if (BUILD) cancelBuild(); else useHeld(); } });
+document.addEventListener('mousedown', e => { if (!locked || state !== 'play' || panelOpen) return; if (e.button === 0) { if (BUILD) placeBuild(); else attack(); } else if (e.button === 2) { if (BUILD) cancelBuild(); else { keys.RMB = true; if (TARGET) interact(); else useHeld(); } } });
+document.addEventListener('mouseup', e => { if (e.button === 2) keys.RMB = false; });
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('wheel', e => { if (!locked || panelOpen) return; setHot(HOT + (e.deltaY > 0 ? 1 : -1)); });
 const PANEL_KEYS = { Tab: 'inv', KeyI: 'inv', KeyE: 'inv', KeyC: 'craft', KeyB: 'build', KeyO: 'overview', KeyK: 'cookbook' };

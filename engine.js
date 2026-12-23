@@ -935,7 +935,7 @@ function findTarget() {
 }
 function tipFor(t) {
   if (!t) return '';
-  const K = IS_TOUCH ? 'E' : 'Q';
+  const K = IS_TOUCH ? 'E' : 'Right-click';
   if (t.k === 'node') { const n = t.o, left = nodeLeft(n); if (n.type === 'heavy' && !heavyLifted(n)) return `<b>${n.name}</b><div class="sub">Too heavy to dig into. Build a Forklift or Crane nearby.</div>`; return left > 0 ? `<kbd>${K}</kbd>Hold to search <b>${n.name}</b><div class="sub">${left} search${left > 1 ? 'es' : ''} left</div>` : `<b>${n.name}</b><div class="sub">Picked clean. Check back in a day or two.</div>`; }
   if (t.k === 'drop') return `<kbd>${K}</kbd>Pick up dropped items`;
   if (t.k === 'mob') return `<b>${t.o.type === 'rat' ? 'Rat' : 'Stray dog'}</b><div class="sub">Click to hit</div>`;
@@ -943,8 +943,8 @@ function tipFor(t) {
   if (t.k === 'pond') return G.pondClean ? `<b>The pond</b><div class="sub">Clean enough for fish now</div>` : `<kbd>${K}</kbd><b>Toxic runoff pond</b><div class="sub">${invCount('bottle') ? 'Fill a bottle with dirty water · ' : ''}Pour neutralizer to clean it (${G.neut}/5)</div>`;
   if (t.k === 'prop') { const it = I[t.o.id]; return `<kbd>${K}</kbd><b>${it.n}</b>` + (it.s.sleep ? `<div class="sub">${isNight() ? 'Sleep until morning' : 'Sleep at night'}</div>` : ''); }
   if (t.k === 'mach') { const m = t.o, d = mdef(m), s = d.s; let sub = m.cond <= 0 ? 'Broken: needs repair' : '';
-    if (s.manual && !s.proc) sub = 'Hold Q to ' + (d.fam === 'pedal' ? 'pedal' : 'crank');
-    if (s.proc === 'sort') sub = 'Hold Q to sort junk by hand';
+    if (s.manual && !s.proc) sub = 'Hold right-click to ' + (d.fam === 'pedal' ? 'pedal' : 'crank');
+    if (s.proc === 'sort') sub = 'Hold right-click to sort junk by hand';
     return `<kbd>${K}</kbd><b>${d.n}</b><div class="sub">${sub || (d.fam === 'zipline' ? 'Ride the zipline' : 'Open')}${m.cond < 60 && m.cond > 0 ? ' · condition ' + Math.round(m.cond) + '%' : ''}</div>`; }
   return '';
 }
@@ -1006,7 +1006,7 @@ function unequip(slot) { const s = G.eq[slot]; if (!s) return; const i = G.inv.f
 
 // ---------- goals (tutorial + early path) ----------
 const TUT = [
-  ['Search 3 trash piles', 'Look at a pile and hold Q. Scrap and cardboard make your first campfire.', () => G.stats.searched >= 3],
+  ['Search 3 trash piles', 'Look at a pile and hold right-click. Scrap and cardboard make your first campfire.', () => G.stats.searched >= 3],
   ['Build a Campfire', 'Press B to open the build menu.', () => has('campfire')],
   ['Build a Rain Collector', 'Rain fills it with dirty water. Boil or filter before drinking.', () => has('raincol')],
   ['Cook your first ramen', 'Open the campfire, add a ramen pack, and boil it (needs clean water).', () => G.dishes.some(d => d.startsWith('dish:'))],
@@ -1081,7 +1081,7 @@ function update(dt) {
   for (let i = AFTER.length - 1; i >= 0; i--) { AFTER[i][0] -= dt; if (AFTER[i][0] <= 0) { const f = AFTER[i][1]; AFTER.splice(i, 1); f(); } }
   // interaction target & hold-E
   TARGET = BUILD ? null : findTarget();
-  const held = (keys.KeyQ || TJ.e) && !panelOpen;
+  const held = (keys.KeyQ || keys.RMB || TJ.e) && !panelOpen;
   for (const m of G.machines) if (m._crank > 0) m._crank -= dt;
   if (held && TARGET && (TARGET.k === 'node' || TARGET.k === 'mach')) {
     if (TARGET.k === 'node') { const n = TARGET.o; if (nodeLeft(n) > 0 && (n.type !== 'heavy' || heavyLifted(n))) { const tool = bestTool(NODE_TOOL[n.type]); const need = RR.LOOT[n.type][1] / (tool ? I[tool.id].s.p * 1.4 : 1); holdT += dt; setProg(holdT / need); if (holdT >= need) { holdT = 0; searchNode(n); } } }

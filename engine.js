@@ -1081,7 +1081,7 @@ function update(dt) {
   for (let i = AFTER.length - 1; i >= 0; i--) { AFTER[i][0] -= dt; if (AFTER[i][0] <= 0) { const f = AFTER[i][1]; AFTER.splice(i, 1); f(); } }
   // interaction target & hold-E
   TARGET = BUILD ? null : findTarget();
-  const held = (keys.KeyQ || keys.RMB || TJ.e) && !panelOpen;
+  const held = (keys.RMB || TJ.e) && !panelOpen;
   for (const m of G.machines) if (m._crank > 0) m._crank -= dt;
   if (held && TARGET && (TARGET.k === 'node' || TARGET.k === 'mach')) {
     if (TARGET.k === 'node') { const n = TARGET.o; if (nodeLeft(n) > 0 && (n.type !== 'heavy' || heavyLifted(n))) { const tool = bestTool(NODE_TOOL[n.type]); const need = RR.LOOT[n.type][1] / (tool ? I[tool.id].s.p * 1.4 : 1); holdT += dt; setProg(holdT / need); if (holdT >= need) { holdT = 0; searchNode(n); } } }

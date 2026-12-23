@@ -434,13 +434,13 @@ document.addEventListener('keydown', e => {
   if (state !== 'play') return;
   if (paused) { if (e.code === 'KeyP' || e.code === 'Escape') setPause(false); return; }
   if (e.code === 'Tab') e.preventDefault();
-  if (panelOpen) { if (e.code === 'Escape' || PANEL_KEYS[e.code] === panelOpen || (e.code === 'KeyQ' && panelOpen !== 'craft' && panelOpen !== 'build')) closePanel(); else if (PANEL_KEYS[e.code]) openPanel(PANEL_KEYS[e.code]); return; }
+  if (panelOpen) { if (e.code === 'Escape' || PANEL_KEYS[e.code] === panelOpen) closePanel(); else if (PANEL_KEYS[e.code]) openPanel(PANEL_KEYS[e.code]); return; }
   if (e.code === 'KeyP') { setPause(true); document.exitPointerLock && document.exitPointerLock(); return; }
   if (BUILD) { if (e.code === 'KeyR') BUILD.rot += Math.PI / 2; if (e.code === 'Escape') cancelBuild(); }
   if (PANEL_KEYS[e.code] && !e.repeat) { openPanel(PANEL_KEYS[e.code]); return; }
   keys[e.code] = true;
   if (e.code.startsWith('Digit')) { const n = +e.code.slice(5) - 1; if (n >= 0 && n < 9) setHot(n); }
-  if (e.code === 'KeyQ' && !e.repeat) interact();
+
   if (e.code === 'KeyF') { if (G.eq.light && G.eq.light.d > 0) { G.p.light = !G.p.light; sfx('click'); } else toast('Wear a flashlight, headlamp or lantern first', 'warn'); }
   if (e.code === 'KeyR' && !BUILD) useHeld();
   if (e.code === 'Space') e.preventDefault();
